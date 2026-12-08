@@ -35,8 +35,6 @@
           - release: "10.2"
             arch: s390x
           - release: "10.2"
-            arch: i386
-          - release: "10.2"
             arch: loongarch64
           - release: "10.2"
             arch: armv7
@@ -46,8 +44,6 @@
             arch: ppc64le
           - release: "11.0"
             arch: s390x
-          - release: "11.0"
-            arch: i386
           - release: "11.0"
             arch: loongarch64
           - release: "11.0"
@@ -76,8 +72,6 @@
             arch: ppc64le
           - release: "11.1"
             arch: s390x
-          - release: "11.1"
-            arch: i386
           - release: "11.1"
             arch: loongarch64
           - release: "11.1"
