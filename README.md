@@ -36,24 +36,39 @@ All the supported releases are here:
 
 
 
-| Release | x86_64(amd64) | aarch64(arm64) | riscv64 | sparc64 |
-|---------|---------|---------|---------|---------|
-| 11.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (scp,sshfs,nfs,tar) |
-| 11.1-microvm | ✅ (rsync,scp,sshfs,tar) | — | — | — |
-| 11.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (scp,sshfs,nfs,tar) |
-| 11.0-microvm | ✅ (rsync,scp,sshfs,tar) | — | — | — |
-| 10.2 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) |
-| 10.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) |
-| 10.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) |
-| 9.5 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — |
-| 9.4 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — |
-| 9.3 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — |
-| 9.2 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — |
-| 9.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — |
-| 9.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — |
+| Release | x86_64(amd64) | aarch64(arm64) | riscv64 | sparc64 | i386 | powerpc(macppc) | alpha |
+|---------|---------|---------|---------|---------|---------|---------|---------|
+| 11.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) |
+| 11.1-microvm | ✅ (rsync,scp,sshfs,tar) | — | — | — | — | — | — |
+| 11.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — |
+| 11.0-microvm | ✅ (rsync,scp,sshfs,tar) | — | — | — | — | — | — |
+| 10.2 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — |
+| 10.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) | — | — | — |
+| 10.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | ✅ (scp,sshfs,nfs,rsync,tar) | — | — | — |
+| 9.5 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — | — | — | — |
+| 9.4 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — | — | ��� | — |
+| 9.3 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — | — | — | — |
+| 9.2 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — | — | — | — |
+| 9.1 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — | — | — | — |
+| 9.0 | ✅ (rsync,scp,sshfs,nfs,tar) | ✅ (rsync,scp,sshfs,nfs,tar) | — | — | — | — | — |
 
 <!-- arch-label: x86_64 = x86_64(amd64) -->
 <!-- arch-label: aarch64 = aarch64(arm64) -->
+<!-- arch-label: powerpc = powerpc(macppc) -->
+
+> **Note:** `powerpc` is NetBSD/macppc on QEMU `mac99` and `alpha` is QEMU
+> `clipper`, both TCG only, with one CPU each. macppc also gets at most
+> 256 MB (above that the kernel panics inside OpenBIOS). alpha boots with
+> more CPUs, but its sshd then intermittently fails to start, so anyvm caps
+> it at one. OpenBIOS cannot read FFS, so the macppc image carries a
+> small ISO9660 boot partition holding the kernel, and anyvm boots it on the
+> OpenBIOS from QEMU 11.1, published here as the `openbios-ppc` release asset
+> (older QEMU bundles one that cannot find the root disk). clipper has no SRM
+> console, so anyvm loads the alpha kernel directly from the
+> `netbsd-<release>-alpha-kernel` release asset. powerpc starts at 11.0 and
+> alpha at 11.1: the 10.2 macppc kernel prints nothing once OpenBIOS loads
+> it from the boot partition, and the 10.2 and 11.0 alpha kernels hang on
+> clipper right after attaching `mcclock0` (QEMU 8.2 and 10.2 alike).
 
 > **Note:** NetBSD sparc64 runs under QEMU `sun4u` (TCG only). All releases
 > ship a single-IDE-disk image. The CMD646 IDE "lost interrupt" wedge that
@@ -68,6 +83,10 @@ All the supported releases are here:
 > CAVEAT: macOS / Windows hosts can't run that x86_64 patched
 > tarball, so there sparc64 falls back to the system QEMU and can still wedge
 > under heavy concurrent I/O -- a re-run usually succeeds.
+> The sparc64 images are not rebuilt from v2.3.0 on: their confs need
+> pkgsrc's sparc64 `tree` and `fuse-sshfs` packages, and no mirror has
+> served a sparc64 package set with them since 2026-11-16. The v2.2.9
+> sparc64 images, and the patched QEMU published beside them, stay in use.
 
 > **Note:** `11.0-microvm` is a fast-boot VARIANT of 11.0 (same install,
 > same userspace): anyvm boots NetBSD's official MICROVM kernel directly on
@@ -87,6 +106,8 @@ All the supported releases are here:
 <!-- shelved: 8.0 -->
 <!-- shelved: 8.1 -->
 <!-- shelved: 8.2 -->
+<!-- shelved: 10.0-i386 -->
+<!-- shelved: 10.1-i386 -->
 
 How the images are built:
 
