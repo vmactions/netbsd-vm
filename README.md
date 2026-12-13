@@ -60,15 +60,18 @@ All the supported releases are here:
 > `clipper`, both TCG only, with one CPU each. macppc also gets at most
 > 256 MB (above that the kernel panics inside OpenBIOS). alpha boots with
 > more CPUs, but its sshd then intermittently fails to start, so anyvm caps
-> it at one. OpenBIOS cannot read FFS, so the macppc image carries a
-> small ISO9660 boot partition holding the kernel, and anyvm boots it on the
-> OpenBIOS from QEMU 11.1, published here as the `openbios-ppc` release asset
-> (older QEMU bundles one that cannot find the root disk). clipper has no SRM
-> console, so anyvm loads the alpha kernel directly from the
-> `netbsd-<release>-alpha-kernel` release asset. powerpc starts at 11.0 and
-> alpha at 11.1: the 10.2 macppc kernel prints nothing once OpenBIOS loads
-> it from the boot partition, and the 10.2 and 11.0 alpha kernels hang on
-> clipper right after attaching `mcclock0` (QEMU 8.2 and 10.2 alike).
+> it at one. The alpha disk is on a SCSI adapter (`mptsas1068`, `sd0`)
+> rather than the clipper's CMD646 IDE, because NetBSD's cmdide(4) can stop
+> all disk I/O after a cache flush. OpenBIOS cannot read FFS, so the macppc
+> image carries a small ISO9660 boot partition holding the kernel, and anyvm
+> boots it on the OpenBIOS from QEMU 11.1, published here as the
+> `openbios-ppc` release asset (older QEMU bundles one that cannot find the
+> root disk). clipper has no SRM console, so anyvm loads the alpha kernel
+> directly from the `netbsd-<release>-alpha-kernel` release asset. powerpc
+> starts at 11.0 and alpha at 11.1: the 10.2 macppc kernel prints nothing
+> once OpenBIOS loads it from the boot partition, and the 10.2 and 11.0
+> alpha kernels hang on clipper right after attaching `mcclock0` (QEMU 8.2
+> and 10.2 alike).
 
 > **Note:** NetBSD sparc64 runs under QEMU `sun4u` (TCG only). All releases
 > ship a single-IDE-disk image. The CMD646 IDE "lost interrupt" wedge that
