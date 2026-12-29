@@ -228,7 +228,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -505,7 +505,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -841,7 +841,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -975,7 +975,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'tar') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         mem: 4096
         debug: true
@@ -1042,7 +1042,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', '9p') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         mem: 4096
         debug: true
@@ -1267,7 +1267,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1378,7 +1378,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in NetBSD
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1460,7 +1460,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in NetBSD
       continue-on-error: true
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1552,7 +1552,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in NetBSD
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1600,7 +1600,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1725,7 +1725,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         mem: 4096
         debug: true
@@ -1789,7 +1789,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         mem: 4096
         debug: true
@@ -1871,7 +1871,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         mem: 4096
         debug: true
@@ -1934,7 +1934,7 @@ jobs:
     - name: Test in NetBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         mem: 4096
         debug: true
@@ -2010,7 +2010,7 @@ jobs:
     - name: Test in NetBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -2056,7 +2056,7 @@ jobs:
     - name: Test in NetBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
+      uses: vmactions/netbsd-vm@97bb5eff42f592245045ecaef7f86f44052b5a1d
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
