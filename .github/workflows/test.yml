@@ -36,13 +36,13 @@ jobs:
   # used by testtar/test9p, for the same reason it is used there: no method name
   # is a substring of another method name or of any arch key in the map.
   testsshfs:
-    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'sshfs') }}
+    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'sshfs') }}
     strategy:
       fail-fast: false
       matrix:
         release: [ "10.0", "10.1", "10.2", "11.0", "11.0-microvm", "11.1", "11.1-microvm"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -63,6 +63,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -98,6 +102,10 @@ jobs:
             arch: loongarch64
           - release: "10.0"
             arch: armv7
+          - release: "10.0"
+            arch: powerpc
+          - release: "10.0"
+            arch: alpha
           - release: "10.1"
             arch: riscv64
           - release: "10.1"
@@ -112,6 +120,10 @@ jobs:
             arch: loongarch64
           - release: "10.1"
             arch: armv7
+          - release: "10.1"
+            arch: powerpc
+          - release: "10.1"
+            arch: alpha
           - release: "10.2"
             arch: riscv64
           - release: "10.2"
@@ -124,6 +136,10 @@ jobs:
             arch: loongarch64
           - release: "10.2"
             arch: armv7
+          - release: "10.2"
+            arch: powerpc
+          - release: "10.2"
+            arch: alpha
           - release: "11.0"
             arch: powerpc64
           - release: "11.0"
@@ -134,6 +150,8 @@ jobs:
             arch: loongarch64
           - release: "11.0"
             arch: armv7
+          - release: "11.0"
+            arch: alpha
           - release: "11.0-microvm"
             arch: aarch64
           - release: "11.0-microvm"
@@ -152,6 +170,10 @@ jobs:
             arch: loongarch64
           - release: "11.0-microvm"
             arch: armv7
+          - release: "11.0-microvm"
+            arch: powerpc
+          - release: "11.0-microvm"
+            arch: alpha
           - release: "11.1"
             arch: powerpc64
           - release: "11.1"
@@ -180,6 +202,10 @@ jobs:
             arch: loongarch64
           - release: "11.1-microvm"
             arch: armv7
+          - release: "11.1-microvm"
+            arch: powerpc
+          - release: "11.1-microvm"
+            arch: alpha
 
 
     runs-on: ${{ matrix.runs }}
@@ -192,7 +218,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 #    - name: Creating Web console
-#      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+#      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
 #      uses: vmactions/cf-tunnel@v0
 #      id: tunnel
 #      with:
@@ -200,9 +226,9 @@ jobs:
 #        port: 8000
 
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -239,7 +265,7 @@ jobs:
 
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       env:
         VM_USER: ""
       run: |
@@ -248,7 +274,7 @@ jobs:
         [ "$TEST_ENV" = "abc" ]
         ssh -v -p 20022 ${VM_USER:-root}@localhost  "uname -a;whoami;pwd"
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       shell: netbsd {0}
       run: |
         pwd
@@ -291,13 +317,13 @@ jobs:
 
   # Two-level sync gating -- see the comment above testsshfs.
   testnfs:
-    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'nfs') }}
+    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'nfs') }}
     strategy:
       fail-fast: false
       matrix:
         release: [ "10.0", "10.1", "10.2", "11.0", "11.0-microvm", "11.1", "11.1-microvm"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -318,6 +344,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -353,6 +383,10 @@ jobs:
             arch: loongarch64
           - release: "10.0"
             arch: armv7
+          - release: "10.0"
+            arch: powerpc
+          - release: "10.0"
+            arch: alpha
           - release: "10.1"
             arch: riscv64
           - release: "10.1"
@@ -367,6 +401,10 @@ jobs:
             arch: loongarch64
           - release: "10.1"
             arch: armv7
+          - release: "10.1"
+            arch: powerpc
+          - release: "10.1"
+            arch: alpha
           - release: "10.2"
             arch: riscv64
           - release: "10.2"
@@ -379,6 +417,10 @@ jobs:
             arch: loongarch64
           - release: "10.2"
             arch: armv7
+          - release: "10.2"
+            arch: powerpc
+          - release: "10.2"
+            arch: alpha
           - release: "11.0"
             arch: powerpc64
           - release: "11.0"
@@ -389,6 +431,8 @@ jobs:
             arch: loongarch64
           - release: "11.0"
             arch: armv7
+          - release: "11.0"
+            arch: alpha
           - release: "11.0-microvm"
             arch: aarch64
           - release: "11.0-microvm"
@@ -407,6 +451,10 @@ jobs:
             arch: loongarch64
           - release: "11.0-microvm"
             arch: armv7
+          - release: "11.0-microvm"
+            arch: powerpc
+          - release: "11.0-microvm"
+            arch: alpha
           - release: "11.1"
             arch: powerpc64
           - release: "11.1"
@@ -435,6 +483,10 @@ jobs:
             arch: loongarch64
           - release: "11.1-microvm"
             arch: armv7
+          - release: "11.1-microvm"
+            arch: powerpc
+          - release: "11.1-microvm"
+            arch: alpha
           - release: "11.0-microvm"
             arch: ""
           - release: "11.1-microvm"
@@ -451,9 +503,9 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -490,7 +542,7 @@ jobs:
 
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       env:
         VM_USER: ""
       run: |
@@ -502,7 +554,7 @@ jobs:
         [ "$TEST_ENV" = "abc" ]
         ssh -v -p 20022 ${VM_USER:-root}@localhost "uname -a;whoami;pwd"
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       shell: netbsd {0}
       run: |
         pwd
@@ -529,7 +581,7 @@ jobs:
     # the server, so no server setting can let a non-owner write a 0755
     # share).
     - name: Non-root write
-      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
+      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
       shell: netbsd {0}
       run: |
         set -e
@@ -552,7 +604,7 @@ jobs:
         id "$u"
         su "$u" -c "cd '$mnt' && mkdir nonroot.dir && echo x > nonroot.dir/f && echo y >> nonroot.dir/f && mv nonroot.dir/f nonroot.dir/g && cat nonroot.dir/g"
     - name: Non-root write (host side)
-      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
+      if: ${{ matrix.arch == '' && contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'nfs') && !contains(github.repository, 'hurd') && !contains(github.repository, 'haiku') && !contains(github.repository, 'dragonflybsd') }}
       run: |
         set -e
         f="$GITHUB_WORKSPACE/nonroot.dir/g"
@@ -598,13 +650,13 @@ jobs:
 
   # Two-level sync gating -- see the comment above testsshfs.
   testscp:
-    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'scp') }}
+    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'scp') }}
     strategy:
       fail-fast: false
       matrix:
         release: [ "10.0", "10.1", "10.2", "11.0", "11.0-microvm", "11.1", "11.1-microvm"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -625,6 +677,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -660,6 +716,10 @@ jobs:
             arch: loongarch64
           - release: "10.0"
             arch: armv7
+          - release: "10.0"
+            arch: powerpc
+          - release: "10.0"
+            arch: alpha
           - release: "10.1"
             arch: riscv64
           - release: "10.1"
@@ -674,6 +734,10 @@ jobs:
             arch: loongarch64
           - release: "10.1"
             arch: armv7
+          - release: "10.1"
+            arch: powerpc
+          - release: "10.1"
+            arch: alpha
           - release: "10.2"
             arch: riscv64
           - release: "10.2"
@@ -686,6 +750,10 @@ jobs:
             arch: loongarch64
           - release: "10.2"
             arch: armv7
+          - release: "10.2"
+            arch: powerpc
+          - release: "10.2"
+            arch: alpha
           - release: "11.0"
             arch: powerpc64
           - release: "11.0"
@@ -696,6 +764,8 @@ jobs:
             arch: loongarch64
           - release: "11.0"
             arch: armv7
+          - release: "11.0"
+            arch: alpha
           - release: "11.0-microvm"
             arch: aarch64
           - release: "11.0-microvm"
@@ -714,6 +784,10 @@ jobs:
             arch: loongarch64
           - release: "11.0-microvm"
             arch: armv7
+          - release: "11.0-microvm"
+            arch: powerpc
+          - release: "11.0-microvm"
+            arch: alpha
           - release: "11.1"
             arch: powerpc64
           - release: "11.1"
@@ -742,6 +816,10 @@ jobs:
             arch: loongarch64
           - release: "11.1-microvm"
             arch: armv7
+          - release: "11.1-microvm"
+            arch: powerpc
+          - release: "11.1-microvm"
+            arch: alpha
 
 
     runs-on: ${{ matrix.runs }}
@@ -754,16 +832,16 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 #    - name: Creating Web console
-#      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
+#      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
 #      uses: vmactions/cf-tunnel@v0
 #      id: tunnel
 #      with:
 #        protocol: http
 #        port: 8000
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -802,7 +880,7 @@ jobs:
 
 
     - name: Test files
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       env:
         VM_USER: ""
       run: |
@@ -818,17 +896,17 @@ jobs:
     # get no GITHUB_WORKSPACE (SendEnv excluded), so the custom shell does not
     # run in the synced work tree.
     - name: Prepare custom shell sync test file on host
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
       run: |
         echo "host-data" > hostfile.txt
     - name: Test custom shell file sync
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
       shell: netbsd {0}
       run: |
         [ "$(cat hostfile.txt)" = "host-data" ]
         echo "vm-data" > vmfile.txt
     - name: Verify custom shell copyback on host
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') && !contains(github.repository, 'haiku') && !contains(github.repository, 'blissos') }}
       run: |
         set -e
         [ "$(cat vmfile.txt)" = "vm-data" ]
@@ -874,7 +952,7 @@ jobs:
     # Repo-level gate, same expression the steps below already use. Without it
     # the guests whose builder does not list tar still spawn this job and green
     # it with every step skipped.
-    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'tar') }}
+    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'tar') }}
     runs-on: ubuntu-26.04
     name: tar NetBSD
     env:
@@ -895,9 +973,9 @@ jobs:
           .github
         sparse-checkout-cone-mode: true
     - name: Test in NetBSD
-      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'tar') }}
+      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'tar') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         mem: 4096
         debug: true
@@ -905,7 +983,7 @@ jobs:
         run: |
 
     - name: Verify tar copyback on host
-      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'tar') }}
+      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'tar') }}
       run: |
         set -e
         ls -lah "$HOME/work"
@@ -946,7 +1024,7 @@ jobs:
   test9p:
     # Repo-level gate -- see testtar. Only the 9p guests have this transport,
     # so on every other repo this job was a green do-nothing.
-    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', '9p') }}
+    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', '9p') }}
     runs-on: ubuntu-26.04
     name: 9p NetBSD
     env:
@@ -962,9 +1040,9 @@ jobs:
           .github
         sparse-checkout-cone-mode: true
     - name: Test in NetBSD
-      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', '9p') }}
+      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', '9p') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         mem: 4096
         debug: true
@@ -972,7 +1050,7 @@ jobs:
         run: |
 
     - name: Verify 9P share on host
-      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', '9p') }}
+      if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', '9p') }}
       run: |
         set -e
         ls -lah "$HOME/work"
@@ -1006,13 +1084,13 @@ jobs:
   # testcustomshell both exercise the default sync (rsync), so they share the
   # rsync exclude file.
   test:
-    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'rsync') }}
+    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'rsync') }}
     strategy:
       fail-fast: false
       matrix:
         release: [ "10.0", "10.1", "10.2", "11.0", "11.0-microvm", "11.1", "11.1-microvm"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -1033,6 +1111,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # Manual matrix excludes only; combos with no conf are auto-excluded.
           # sparc64 used to be excluded here (2026-06-30 .. 2026-07-25): the
           # emulated CMD646 PCI-IDE and wm0 NIC intermittently lost interrupts
@@ -1063,6 +1145,10 @@ jobs:
             arch: loongarch64
           - release: "10.0"
             arch: armv7
+          - release: "10.0"
+            arch: powerpc
+          - release: "10.0"
+            arch: alpha
           - release: "10.1"
             arch: riscv64
           - release: "10.1"
@@ -1077,6 +1163,10 @@ jobs:
             arch: loongarch64
           - release: "10.1"
             arch: armv7
+          - release: "10.1"
+            arch: powerpc
+          - release: "10.1"
+            arch: alpha
           - release: "10.2"
             arch: riscv64
           - release: "10.2"
@@ -1089,6 +1179,10 @@ jobs:
             arch: loongarch64
           - release: "10.2"
             arch: armv7
+          - release: "10.2"
+            arch: powerpc
+          - release: "10.2"
+            arch: alpha
           - release: "11.0"
             arch: powerpc64
           - release: "11.0"
@@ -1099,6 +1193,8 @@ jobs:
             arch: loongarch64
           - release: "11.0"
             arch: armv7
+          - release: "11.0"
+            arch: alpha
           - release: "11.0-microvm"
             arch: aarch64
           - release: "11.0-microvm"
@@ -1117,6 +1213,10 @@ jobs:
             arch: loongarch64
           - release: "11.0-microvm"
             arch: armv7
+          - release: "11.0-microvm"
+            arch: powerpc
+          - release: "11.0-microvm"
+            arch: alpha
           - release: "11.1"
             arch: powerpc64
           - release: "11.1"
@@ -1145,6 +1245,10 @@ jobs:
             arch: loongarch64
           - release: "11.1-microvm"
             arch: armv7
+          - release: "11.1-microvm"
+            arch: powerpc
+          - release: "11.1-microvm"
+            arch: alpha
           - release: "11.0"
             arch: "sparc64"
           - release: "11.1"
@@ -1161,9 +1265,9 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1192,7 +1296,7 @@ jobs:
           /usr/bin/vmstat
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       env:
         VM_USER: ""
       run: |
@@ -1202,7 +1306,7 @@ jobs:
         ssh -v  -p 20022 ${VM_USER:-root}@localhost  "uname -a;whoami;pwd"
 
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       shell: netbsd {0}
       run: |
         pwd
@@ -1274,7 +1378,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in NetBSD
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1356,7 +1460,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in NetBSD
       continue-on-error: true
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1412,7 +1516,7 @@ jobs:
       run: |
         set -e
         . conf/default.release.conf
-        ARCHES="aarch64 riscv64 powerpc64 sparc64 ppc64le s390x i386 loongarch64 armv7"
+        ARCHES="aarch64 riscv64 powerpc64 sparc64 ppc64le s390x i386 loongarch64 armv7 powerpc alpha"
         list=""
         [ -e "conf/${DEFAULT_RELEASE}.conf" ] && list='"x86_64"'
         for a in $ARCHES; do
@@ -1448,7 +1552,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in NetBSD
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1482,7 +1586,7 @@ jobs:
   # are action-side features, not per-release or per-arch ones, so a full
   # matrix only multiplied the runner time.
   testcustomshell:
-    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}', 'rsync') }}
+    if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}', 'rsync') }}
     strategy:
       fail-fast: false
     runs-on: ubuntu-26.04
@@ -1494,9 +1598,9 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1524,7 +1628,7 @@ jobs:
           /usr/bin/vmstat
 
     - name: Test NAT
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       env:
         VM_USER: ""
       run: |
@@ -1534,7 +1638,7 @@ jobs:
         ssh -v  -p 20022 ${VM_USER:-root}@localhost  "uname -a;whoami;pwd"
 
     - name: Test custom shell
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       shell: vmsh {0}
       run: |
         pwd
@@ -1554,17 +1658,17 @@ jobs:
     # its guest gets no GITHUB_WORKSPACE (SendEnv excluded), so the custom
     # shell does not run in the synced work tree.
     - name: Prepare custom shell sync test file on host
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
       run: |
         echo "host-data" > hostfile.txt
     - name: Test custom shell file sync
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
       shell: vmsh {0}
       run: |
         [ "$(cat hostfile.txt)" = "host-data" ]
         echo "vm-data" > vmfile.txt
     - name: Verify custom shell copyback on host
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') && !contains(github.repository, 'haiku') }}
       run: |
         set -e
         [ "$(cat vmfile.txt)" = "vm-data" ]
@@ -1619,9 +1723,9 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         mem: 4096
         debug: true
@@ -1683,9 +1787,9 @@ jobs:
     # The inputs (notably 'prepare' and the sync method) must be byte-identical
     # to the seed job above: the prepared-image cache key hashes them.
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         mem: 4096
         debug: true
@@ -1713,7 +1817,7 @@ jobs:
     # hit-path regression or cross-run cache churn from another ref -- both
     # worth a red job.
     - name: Verify prepare was skipped
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       run: |
         set -e
         echo "cache-after-prepare-hit=${{ steps.test.outputs.cache-after-prepare-hit }}"
@@ -1765,9 +1869,9 @@ jobs:
         echo "hashFiles: ${{ hashFiles('.github/data/datafile.ini') }}"
         [ -n "${{ hashFiles('.github/data/datafile.ini') }}" ]
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         mem: 4096
         debug: true
@@ -1828,9 +1932,9 @@ jobs:
     # sync method) must be byte-identical to the seed job above: they all go
     # into the key.
     - name: Test in NetBSD
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         mem: 4096
         debug: true
@@ -1854,7 +1958,7 @@ jobs:
           /usr/bin/vmstat
 
     - name: Verify prepare was skipped
-      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
+      if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":["rsync","scp","sshfs","nfs","tar"],"loongarch64":[],"armv7":[],"powerpc":["rsync","scp","sshfs","nfs","tar"],"alpha":["rsync","scp","sshfs","nfs","tar"]}')['x86_64'], 'rsync') }}
       run: |
         set -e
         echo "cache-after-prepare-hit=${{ steps.test.outputs.cache-after-prepare-hit }}"
@@ -1906,7 +2010,7 @@ jobs:
     - name: Test in NetBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1952,7 +2056,7 @@ jobs:
     - name: Test in NetBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/netbsd-vm@11a7397065fbf9457994e5683b4fa900afb13ecc
+      uses: vmactions/netbsd-vm@71faf1b65a275492692f17b4516c19951d588825
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and

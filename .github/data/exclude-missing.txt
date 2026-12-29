@@ -12,6 +12,10 @@
             arch: loongarch64
           - release: "10.0"
             arch: armv7
+          - release: "10.0"
+            arch: powerpc
+          - release: "10.0"
+            arch: alpha
           - release: "10.1"
             arch: riscv64
           - release: "10.1"
@@ -26,6 +30,10 @@
             arch: loongarch64
           - release: "10.1"
             arch: armv7
+          - release: "10.1"
+            arch: powerpc
+          - release: "10.1"
+            arch: alpha
           - release: "10.2"
             arch: riscv64
           - release: "10.2"
@@ -38,6 +46,10 @@
             arch: loongarch64
           - release: "10.2"
             arch: armv7
+          - release: "10.2"
+            arch: powerpc
+          - release: "10.2"
+            arch: alpha
           - release: "11.0"
             arch: powerpc64
           - release: "11.0"
@@ -48,6 +60,8 @@
             arch: loongarch64
           - release: "11.0"
             arch: armv7
+          - release: "11.0"
+            arch: alpha
           - release: "11.0-microvm"
             arch: aarch64
           - release: "11.0-microvm"
@@ -66,6 +80,10 @@
             arch: loongarch64
           - release: "11.0-microvm"
             arch: armv7
+          - release: "11.0-microvm"
+            arch: powerpc
+          - release: "11.0-microvm"
+            arch: alpha
           - release: "11.1"
             arch: powerpc64
           - release: "11.1"
@@ -94,3 +112,7 @@
             arch: loongarch64
           - release: "11.1-microvm"
             arch: armv7
+          - release: "11.1-microvm"
+            arch: powerpc
+          - release: "11.1-microvm"
+            arch: alpha
